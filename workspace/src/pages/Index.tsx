@@ -45,8 +45,8 @@ const Index = () => {
           <DomainDetail
             domain={selectedDomain}
             onUpdate={updateDomain}
-            onDelete={(id) => {
-              deleteDomain(id);
+            onDelete={(id, name) => {
+              deleteDomain(id, name);
               setSelectedId(null);
             }}
             onBack={() => setSelectedId(null)}

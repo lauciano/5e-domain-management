@@ -119,6 +119,7 @@ export interface CouncilMember {
   ideal?: string;
   bond?: string;
   flaw?: string;
+  deletedAt?: string; // For soft delete
 }
 
 export interface DomainBuilding {

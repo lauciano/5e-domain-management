@@ -13,7 +13,7 @@ import { Trash2, Plus, Minus, Dices, ChevronLeft, UserPlus, Hammer, ScrollText }
 interface Props {
   domain: Domain;
   onUpdate: (k: Domain) => void;
-  onDelete: (id: string) => void;
+  onDelete: (id: string, name: string) => void;
   onBack: () => void;
 }
 
@@ -80,7 +80,10 @@ export function DomainDetail({ domain, onUpdate, onDelete, onBack }: Props) {
   };
 
   const removeCouncilMember = (memberId: string) => {
-    onUpdate({ ...domain, council: domain.council.filter((c) => c.id !== memberId) });
+    onUpdate({
+      ...domain,
+      council: domain.council.map((c) => (c.id === memberId ? { ...c, deletedAt: new Date().toISOString() } : c)),
+    });
   };
 
   const adjustEP = (amount: number) => {
@@ -100,7 +103,7 @@ export function DomainDetail({ domain, onUpdate, onDelete, onBack }: Props) {
         <button onClick={onBack} className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors font-display text-sm">
           <ChevronLeft className="h-4 w-4" /> Voltar
         </button>
-        <Button variant="destructive" size="sm" className="gap-1 font-display" onClick={() => onDelete(domain.id)}>
+        <Button variant="destructive" size="sm" className="gap-1 font-display" onClick={() => onDelete(domain.id, domain.name)}>
           <Trash2 className="h-3 w-3" /> Deletar Domínio
         </Button>
       </div>
@@ -216,7 +219,7 @@ export function DomainDetail({ domain, onUpdate, onDelete, onBack }: Props) {
           </div>
           <div className="grid gap-2">
             <AnimatePresence>
-              {domain.council.map((member) => {
+              {domain.council.filter((c) => !c.deletedAt).map((member) => {
                 const role = COUNCIL_ROLES.find((r) => r.id === member.role);
                 return (
                   <motion.div

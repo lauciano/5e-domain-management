@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
-import { Kingdom } from "@/data/kingdom-data";
-import { calculateStats } from "@/lib/kingdom-utils";
+import { Domain } from "@/data/domain-data";
+import { calculateStats } from "@/lib/domain-utils";
 import { Crown, Coins, Swords, Users } from "lucide-react";
 
 interface Props {
-  kingdom: Kingdom;
+  domain: Domain;
   onClick: () => void;
 }
 
-export function KingdomCard({ kingdom, onClick }: Props) {
-  const stats = calculateStats(kingdom);
+export function DomainCard({ domain, onClick }: Props) {
+  const stats = calculateStats(domain);
 
   return (
     <motion.button
@@ -20,8 +20,8 @@ export function KingdomCard({ kingdom, onClick }: Props) {
       whileTap={{ scale: 0.98 }}
       className="w-full text-left rounded-lg border border-border bg-card p-4 transition-colors hover:border-gold-dark glow-gold"
     >
-      <h3 className="font-display text-lg font-bold text-gold">{kingdom.name}</h3>
-      <p className="text-xs text-muted-foreground font-display mb-3">{kingdom.size} • {kingdom.buildings.reduce((s, b) => s + b.count, 0)} construções • {kingdom.council.length} conselheiros</p>
+      <h3 className="font-display text-lg font-bold text-gold">{domain.name}</h3>
+      <p className="text-xs text-muted-foreground font-display mb-3">{domain.size} • {domain.buildings.reduce((s, b) => s + b.count, 0)} construções • {domain.council.length} conselheiros</p>
       <div className="grid grid-cols-4 gap-2 text-center text-xs">
         <div className="flex flex-col items-center">
           <Crown className="h-3.5 w-3.5 text-gold mb-0.5" />

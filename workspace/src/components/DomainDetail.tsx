@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Kingdom, BUILDINGS, BuildingDef, COUNCIL_ROLES, CouncilMember, RANDOM_EVENTS } from "@/data/kingdom-data";
-import { calculateStats } from "@/lib/kingdom-utils";
+import { Domain, BUILDINGS, BuildingDef, COUNCIL_ROLES, CouncilMember, RANDOM_EVENTS } from "@/data/domain-data";
+import { calculateStats } from "@/lib/domain-utils";
 import { StatCard } from "@/components/StatCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,40 +11,40 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Trash2, Plus, Minus, Dices, ChevronLeft, UserPlus, Hammer, ScrollText } from "lucide-react";
 
 interface Props {
-  kingdom: Kingdom;
-  onUpdate: (k: Kingdom) => void;
+  domain: Domain;
+  onUpdate: (k: Domain) => void;
   onDelete: (id: string) => void;
   onBack: () => void;
 }
 
-export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
-  const stats = calculateStats(kingdom);
+export function DomainDetail({ domain, onUpdate, onDelete, onBack }: Props) {
+  const stats = calculateStats(domain);
   const [eventResult, setEventResult] = useState<string | null>(null);
   const [councilDialog, setCouncilDialog] = useState(false);
   const [newMember, setNewMember] = useState({ name: "", species: "", role: COUNCIL_ROLES[0].id as string, modifier: "0" });
 
   const addBuilding = (def: BuildingDef) => {
-    if (kingdom.storedEP < def.cost) return;
-    const existing = kingdom.buildings.find((b) => b.buildingId === def.id);
+    if (domain.storedEP < def.cost) return;
+    const existing = domain.buildings.find((b) => b.buildingId === def.id);
     if (def.limit && existing && existing.count >= def.limit) return;
 
     const buildings = existing
-      ? kingdom.buildings.map((b) => (b.buildingId === def.id ? { ...b, count: b.count + 1 } : b))
-      : [...kingdom.buildings, { buildingId: def.id, count: 1 }];
+      ? domain.buildings.map((b) => (b.buildingId === def.id ? { ...b, count: b.count + 1 } : b))
+      : [...domain.buildings, { buildingId: def.id, count: 1 }];
 
-    onUpdate({ ...kingdom, buildings, storedEP: kingdom.storedEP - def.cost });
+    onUpdate({ ...domain, buildings, storedEP: domain.storedEP - def.cost });
   };
 
   const removeBuilding = (buildingId: string) => {
     const def = BUILDINGS.find((b) => b.id === buildingId);
     if (!def) return;
-    const buildings = kingdom.buildings
+    const buildings = domain.buildings
       .map((b) => (b.buildingId === buildingId ? { ...b, count: b.count - 1 } : b))
       .filter((b) => b.count > 0);
-    onUpdate({ ...kingdom, buildings, storedEP: kingdom.storedEP + def.cost });
+    onUpdate({ ...domain, buildings, storedEP: domain.storedEP + def.cost });
   };
 
-  const getBuildingCount = (id: string) => kingdom.buildings.find((b) => b.buildingId === id)?.count ?? 0;
+  const getBuildingCount = (id: string) => domain.buildings.find((b) => b.buildingId === id)?.count ?? 0;
 
   const rollEvent = () => {
     const roll = Math.floor(Math.random() * 101);
@@ -55,11 +55,11 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
     if (event) {
       setEventResult(`🎲 ${roll} — ${event.event} (Prosperidade: ${event.prosperity > 0 ? "+" : ""}${event.prosperity}, Economia: ${event.economy > 0 ? "+" : ""}${event.economy}, Militar: ${event.military > 0 ? "+" : ""}${event.military})`);
       onUpdate({
-        ...kingdom,
-        baseProsperity: kingdom.baseProsperity + event.prosperity,
-        baseEconomy: kingdom.baseEconomy + event.economy,
-        baseMilitary: kingdom.baseMilitary + event.military,
-        monthLog: [...kingdom.monthLog, `${event.event} (${event.prosperity}, ${event.economy}, ${event.military})`],
+        ...domain,
+        baseProsperity: domain.baseProsperity + event.prosperity,
+        baseEconomy: domain.baseEconomy + event.economy,
+        baseMilitary: domain.baseMilitary + event.military,
+        monthLog: [...domain.monthLog, `${event.event} (${event.prosperity}, ${event.economy}, ${event.military})`],
       });
     }
   };
@@ -74,17 +74,17 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
       role: role.id,
       abilityModifier: Number(newMember.modifier),
     };
-    onUpdate({ ...kingdom, council: [...kingdom.council, member] });
+    onUpdate({ ...domain, council: [...domain.council, member] });
     setNewMember({ name: "", species: "", role: COUNCIL_ROLES[0].id, modifier: "0" });
     setCouncilDialog(false);
   };
 
   const removeCouncilMember = (memberId: string) => {
-    onUpdate({ ...kingdom, council: kingdom.council.filter((c) => c.id !== memberId) });
+    onUpdate({ ...domain, council: domain.council.filter((c) => c.id !== memberId) });
   };
 
   const adjustEP = (amount: number) => {
-    onUpdate({ ...kingdom, storedEP: Math.max(0, kingdom.storedEP + amount) });
+    onUpdate({ ...domain, storedEP: Math.max(0, domain.storedEP + amount) });
   };
 
   const categories: { key: string; label: string; buildings: BuildingDef[] }[] = [
@@ -100,14 +100,14 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
         <button onClick={onBack} className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors font-display text-sm">
           <ChevronLeft className="h-4 w-4" /> Voltar
         </button>
-        <Button variant="destructive" size="sm" className="gap-1 font-display" onClick={() => onDelete(kingdom.id)}>
-          <Trash2 className="h-3 w-3" /> Deletar Reino
+        <Button variant="destructive" size="sm" className="gap-1 font-display" onClick={() => onDelete(domain.id)}>
+          <Trash2 className="h-3 w-3" /> Deletar Domínio
         </Button>
       </div>
 
       <div>
-        <h1 className="font-display text-3xl font-bold text-gold text-shadow-gold">{kingdom.name}</h1>
-        <p className="text-muted-foreground font-display text-sm mt-1">{kingdom.size}</p>
+        <h1 className="font-display text-3xl font-bold text-gold text-shadow-gold">{domain.name}</h1>
+        <p className="text-muted-foreground font-display text-sm mt-1">{domain.size}</p>
       </div>
 
       {/* Stats */}
@@ -121,7 +121,7 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
       {/* EP */}
       <div className="flex items-center gap-3 rounded-md border border-border bg-card p-3">
         <span className="font-display text-sm text-muted-foreground">EP Armazenado:</span>
-        <span className="font-display text-xl font-bold text-gold">{kingdom.storedEP}</span>
+        <span className="font-display text-xl font-bold text-gold">{domain.storedEP}</span>
         <div className="ml-auto flex gap-1">
           <Button variant="outline" size="sm" onClick={() => adjustEP(-1)}><Minus className="h-3 w-3" /></Button>
           <Button variant="outline" size="sm" onClick={() => adjustEP(1)}><Plus className="h-3 w-3" /></Button>
@@ -147,7 +147,7 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
               <div className="grid gap-2">
                 {cat.buildings.map((def) => {
                   const count = getBuildingCount(def.id);
-                  const canBuild = kingdom.storedEP >= def.cost && !(def.limit && count >= def.limit);
+                  const canBuild = domain.storedEP >= def.cost && !(def.limit && count >= def.limit);
                   return (
                     <div key={def.id} className="flex items-center gap-3 rounded border border-border bg-secondary/50 p-2 text-sm">
                       <div className="flex-1 min-w-0">
@@ -216,7 +216,7 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
           </div>
           <div className="grid gap-2">
             <AnimatePresence>
-              {kingdom.council.map((member) => {
+              {domain.council.map((member) => {
                 const role = COUNCIL_ROLES.find((r) => r.id === member.role);
                 return (
                   <motion.div
@@ -240,7 +240,7 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
                 );
               })}
             </AnimatePresence>
-            {kingdom.council.length === 0 && (
+            {domain.council.length === 0 && (
               <p className="text-sm text-muted-foreground text-center py-6">Nenhum membro no conselho ainda.</p>
             )}
           </div>
@@ -265,8 +265,8 @@ export function KingdomDetail({ kingdom, onUpdate, onDelete, onBack }: Props) {
           <div>
             <h4 className="font-display text-sm text-muted-foreground mb-2">Registro Mensal</h4>
             <div className="space-y-1 max-h-40 overflow-y-auto">
-              {kingdom.monthLog.length === 0 && <p className="text-xs text-muted-foreground">Sem registros.</p>}
-              {kingdom.monthLog.map((log, i) => (
+              {domain.monthLog.length === 0 && <p className="text-xs text-muted-foreground">Sem registros.</p>}
+              {domain.monthLog.map((log, i) => (
                 <div key={i} className="text-xs text-muted-foreground border-l-2 border-border pl-2">{log}</div>
               ))}
             </div>

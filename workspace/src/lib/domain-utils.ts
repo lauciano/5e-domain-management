@@ -1,13 +1,13 @@
-import { Kingdom, BUILDINGS } from "@/data/kingdom-data";
+import { Domain, BUILDINGS } from "@/data/domain-data";
 
-export function calculateStats(kingdom: Kingdom) {
-  let prosperity = kingdom.baseProsperity;
-  let economy = kingdom.baseEconomy;
-  let military = kingdom.baseMilitary;
+export function calculateStats(domain: Domain) {
+  let prosperity = domain.baseProsperity;
+  let economy = domain.baseEconomy;
+  let military = domain.baseMilitary;
 
-  const hasFarmland = kingdom.buildings.some((b) => b.buildingId === "farmland" && b.count > 0);
+  const hasFarmland = domain.buildings.some((b) => b.buildingId === "farmland" && b.count > 0);
 
-  kingdom.buildings.forEach((kb) => {
+  domain.buildings.forEach((kb) => {
     const def = BUILDINGS.find((b) => b.id === kb.buildingId);
     if (!def) return;
     prosperity += def.prosperity * kb.count;

@@ -1,4 +1,4 @@
-export const KINGDOM_SIZES = [
+export const DOMAIN_SIZES = [
   { label: "Vila Abandonada", prosperity: 0 },
   { label: "Vila Pequena", prosperity: 2 },
   { label: "Vila Média", prosperity: 4 },
@@ -32,7 +32,7 @@ export const BUILDINGS: BuildingDef[] = [
   { id: "tavern", name: "Taverna & Estalagem", cost: 4, prosperity: 1, economy: 1, military: 0, category: "basic", limit: 3, description: "Um lugar para viajantes descansarem. Limite: 1 por cada 10 de Prosperidade (máx 3)." },
   { id: "store", name: "Loja Padrão", cost: 2, prosperity: 0, economy: 1, military: 0, category: "basic", description: "Lojas gerais, ferreiros, curtidores, flecheiros, alfaiates e boticários." },
   { id: "barracks", name: "Quartel", cost: 3, prosperity: 0, economy: -1, military: 1, category: "basic", limit: 1, description: "Um lugar para soldados descansarem e treinarem." },
-  { id: "housing", name: "Habitação Residencial", cost: 2, prosperity: 1, economy: 0, military: 0, category: "basic", description: "Moradias para os residentes do reino." },
+  { id: "housing", name: "Habitação Residencial", cost: 2, prosperity: 1, economy: 0, military: 0, category: "basic", description: "Moradias para os residentes do domínio." },
   { id: "farmland", name: "Terras Agrícolas", cost: 4, prosperity: 0, economy: 1, military: 0, category: "basic", description: "Fazendas para gerar renda e produzir alimentos." },
   { id: "marketplace", name: "Mercado", cost: 6, prosperity: 0, economy: 1, military: 0, category: "basic", limit: 1, description: "Mercado para agricultores e comerciantes. +2 Economia se possuir Terras Agrícolas." },
   { id: "jail", name: "Prisão", cost: 4, prosperity: 1, economy: -1, military: 0, category: "basic", limit: 1, description: "Abriga criminosos que aguardam sentença." },
@@ -63,7 +63,7 @@ export const BUILDINGS: BuildingDef[] = [
   { id: "mine", name: "Mina", cost: 6, prosperity: 0, economy: 2, military: 1, category: "specialty", description: "Metais preciosos e minérios. Requer montanha próxima." },
   { id: "lumbermill", name: "Serraria", cost: 6, prosperity: 0, economy: 2, military: 1, category: "specialty", description: "Madeira para fortificações. Requer floresta." },
   { id: "dock", name: "Doca", cost: 6, prosperity: 0, economy: 2, military: 1, category: "specialty", description: "Comércio e viagem marítima. Requer rio ou mar." },
-  { id: "arcane_wellspring", name: "Fonte Arcana", cost: 6, prosperity: 2, economy: 0, military: 1, category: "specialty", description: "Anomalias arcanas próximas ao reino." },
+  { id: "arcane_wellspring", name: "Fonte Arcana", cost: 6, prosperity: 2, economy: 0, military: 1, category: "specialty", description: "Anomalias arcanas próximas ao domínio." },
 ];
 
 export const COUNCIL_ROLES = [
@@ -100,10 +100,10 @@ export const RANDOM_EVENTS: RandomEvent[] = [
   { range: "55-59", event: "Uma grande caçada ocorre!", prosperity: 1, economy: 1, military: 1 },
   { range: "60-64", event: "Vistani passam vendendo mercadorias e prevendo fortunas", prosperity: -1, economy: 2, military: 0 },
   { range: "65-69", event: "Um mestre espadachim oferece treinar soldados", prosperity: 0, economy: -1, military: 2 },
-  { range: "70-74", event: "Seu reino foi escolhido para sediar um grande torneio!", prosperity: 1, economy: -2, military: 1 },
+  { range: "70-74", event: "Seu domínio foi escolhido para sediar um grande torneio!", prosperity: 1, economy: -2, military: 1 },
   { range: "75-79", event: "Desastre natural ataca!", prosperity: -1, economy: -2, military: 0 },
   { range: "80-84", event: "Um lorde em uma cidade próxima foi assassinado!", prosperity: -2, economy: -1, military: 0 },
-  { range: "85-89", event: "Novos vassalos se juntam ao reino", prosperity: 1, economy: 1, military: 1 },
+  { range: "85-89", event: "Novos vassalos se juntam ao domínio", prosperity: 1, economy: 1, military: 1 },
   { range: "90-94", event: "Um monstro poderoso ataca", prosperity: -2, economy: -2, military: -2 },
   { range: "95-99", event: "Uma chuva de meteoros será vista este mês!", prosperity: 2, economy: 0, military: 0 },
   { range: "100", event: "Bênção Divina", prosperity: 4, economy: 4, military: 4 },
@@ -121,12 +121,12 @@ export interface CouncilMember {
   flaw?: string;
 }
 
-export interface KingdomBuilding {
+export interface DomainBuilding {
   buildingId: string;
   count: number;
 }
 
-export interface Kingdom {
+export interface Domain {
   id: string;
   name: string;
   size: string;
@@ -134,7 +134,7 @@ export interface Kingdom {
   baseEconomy: number;
   baseMilitary: number;
   storedEP: number;
-  buildings: KingdomBuilding[];
+  buildings: DomainBuilding[];
   council: CouncilMember[];
   monthLog: string[];
 }
